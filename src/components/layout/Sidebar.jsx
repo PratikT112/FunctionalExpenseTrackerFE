@@ -4,6 +4,7 @@ const NAV_ITEMS = [
   { id: 'expenses',  label: 'Expenses',  icon: '◈' },
   { id: 'analytics', label: 'Analytics', icon: '◉' },
   { id: 'settings',  label: 'Settings',  icon: '◎' },
+  { id: 'CSV import', label: 'CSV import', icon: '⇧'}
 ];
 
 export function Sidebar({ nav, onNav, user, onLogout }) {
