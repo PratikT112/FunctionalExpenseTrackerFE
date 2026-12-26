@@ -96,6 +96,14 @@ function expenseTypeFromTags(tags) {
   return isFamily ? 'FAMILY' : 'PERSONAL';
 }
 
+function expenseNecessityFromTags(tags){
+  const tagValues = normalize(tags).split(/\s+/);
+  const isNecessary = tagValues.includes('necessary');
+  const isUnnecessary = tagValues.includes('unnecessary');
+  if (isNecessary === isUnnecessary) return '';
+  return isNecessary ? 'NECESSARY' : 'UNNECESSARY';
+}
+
 function similarity(left, right) {
   const leftText = normalize(left);
   const rightText = normalize(right);
@@ -165,7 +173,7 @@ function makePreviewRows(text, paymentMethods, categories) {
       date: parseDate(valueFor(record, headers, 'date')),
       time: parseTime(valueFor(record, headers, 'time')),
       amount: parseAmount(valueFor(record, headers, 'amount')),
-      necessity: '',
+      necessity: expenseNecessityFromTags(tags),
       expenseType: expenseTypeFromTags(tags),
       paymentMethodId: matchedPayment?.paymentId || '',
       categoryId: matchedCategory?.categoryId || '',
