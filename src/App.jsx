@@ -20,6 +20,7 @@ import { Toast }               from './components/layout/Toast';
 import { ExpensesView }  from './components/expenses/ExpensesView';
 import { AnalyticsView } from './components/analytics/AnalyticsView';
 import { SettingsView }  from './components/settings/SettingsView';
+import { ImportView } from './components/expenses/ImportView';
 
 // Modals
 import { ExpenseFormModal } from './components/modals/ExpenseFormModal';
@@ -169,6 +170,16 @@ export default function App() {
             />
           </div>
         )}
+
+        {nav === 'CSV import' && (
+          <ImportView
+            categories={categories}
+            paymentMethods={paymentMethods}
+            isMobile={isMobile}
+            onImportComplete={() => loadExpenses(selectedYear, selectedMonth)}
+          />
+        )}
+
       </main>
 
       {isMobile && <BottomNav nav={nav} onNav={setNav} />}

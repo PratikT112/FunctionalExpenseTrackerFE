@@ -1,0 +1,43 @@
+Design page to implement functionality to import expenses from a csv statement
+Functionality:
+1. User uploads a CSV file containing fields
+	Date
+	Time
+	Place(Vendor Name)
+	Amount
+	DR/CR(Transaction Type)
+	Account(Payment Method
+	Expense(Yes/No)
+	Category
+	Tags
+	Note
+	
+	Field Wise Mapping
+	1. Date -> exp_dt
+	2. Time -> created_at (Date+Time)
+	3. Place ->
+	4. Amount -> amount
+	5. DR/CR -> 
+	6. Account -> Payment Method -> payment_method_id
+	7. Expense ->
+	8. Category -> exp_category -> category_id
+	9. Tags -> exp_category -> category_id
+	10. Note -> description
+	
+	Fields without mapping can be ignored
+
+2. A preview grid should be displayed to user containing a list of expense form objects similar to ExpenseCard.js except arranged i a single line component containing all fields side by side
+	a. System should try to resolve all fields from the CSV fields
+	b. If system is unable to resolve, fields to be left empty, available for user to select manually
+	c. Resolution only applies to field -> (Account, Category, Tags)
+	d. Rest of the fields can be filled directly
+	e. once user selects all fields and clicks submit, all expenses should be sent to backend for db save
+
+3. Resolution for Payment method should work on string similarity i.e. there should be loose comparison
+(SPNDX method - CSV method)
+CC-HDFC RUPAY-4806 - HDFC credit 4806
+HDFC bank-9777 - HDFC  9777
+CC-ICICI-RUBYX-5001 - ICICI credit 5001
+Cash
+CC-HDFC-MB+-8705 - HDFC credit 8705
+CC-ICICI-APAY-3004 - ICICI credit 3004

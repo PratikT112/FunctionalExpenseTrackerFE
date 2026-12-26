@@ -8,6 +8,9 @@ export const expensesApi = {
   // POST /api/expenses
   create: (dto) => api.post('/api/expenses', dto),
 
+  // POST /api/expenses/bulk
+  createBulk: (dtos) => api.post('/api/expenses/bulk', dtos),
+
   // PATCH /api/expenses/:id
   update: (expenseId, dto) => api.patch(`/api/expenses/${expenseId}`, dto),
 
